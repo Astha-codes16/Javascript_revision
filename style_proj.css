@@ -1,0 +1,20 @@
+body{
+    background: #000;
+}
+#Hero
+{
+width: 1649px;
+height: 1202px;
+flex-shrink: 0; 
+}
+#Ellipse{
+width: 767px;
+height: 817px;
+transform: rotate(-90deg);
+flex-shrink: 0;
+border-radius: 817px;
+background: linear-gradient(180deg, #FF31A2 35.84%, #0FF 98.83%);
+filter: blur(175px);
+margin-left: 1500px;
+margin-top:300px;
+}

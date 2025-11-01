@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>News App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+      text-align: center;
+    }
+    .news-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 300px;
+      padding: 15px;
+      text-align: left;
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #444;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Trending News</h1>
+  <button onclick="getNews()">Get News</button>
+
+  <div class="news-container" id="newsContainer"></div>
+
+  <script>
+    async function getNews() {
+      const apiKey = 'YOUR_API_KEY'; // Replace with your actual API key
+      const url = `https://newsapi.org/v2/top-headlines?country=us&apiKey=${apiKey}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const newsContainer = document.getElementById('newsContainer');
+        newsContainer.innerHTML = ''; // clear previous results
+
+        data.articles.forEach(article => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          card.innerHTML = `
+            <img src="${article.urlToImage || 'https://via.placeholder.com/300'}" alt="News image">
+            <h3>${article.title}</h3>
+            <p><strong>Source:</strong> ${article.source.name}</p>
+            <a href="${article.url}" target="_blank">Read more</a>
+          `;
+
+          newsContainer.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error("Error fetching news:", error);
+        document.getElementById('newsContainer').innerHTML = `<p style="color:red;">Failed to fetch news.</p>`;
+      }
+    }
+  </script>
+
+
+
+</body>
+</html>
